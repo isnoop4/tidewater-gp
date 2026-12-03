@@ -1,0 +1,25 @@
+/* The page around the game: a dark surround with the race view scaled to fit the window. */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #07080c;
+  overflow: hidden;
+}
+
+#racing-game {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+#race-view {
+  width: min(100vw, 160vh);
+  height: min(62.5vw, 100vh);
+  display: block;
+  background: #0b0d14;
+  cursor: pointer;
+}
