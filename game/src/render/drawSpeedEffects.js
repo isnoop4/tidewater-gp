@@ -19,9 +19,9 @@ function paintParticle(ctx, camera, p) {
     return;
   }
   const radius = p.size * at.scale;
-  if (radius < 0.5 || radius > 190) return;
+  if (radius < 0.5 || radius > 130) return;
   // Smoke right in front of the lens is thinned out so it never hides the car.
-  const near = Math.min(1, at.depth / 9);
+  const near = Math.min(1, at.depth / 13);
   ctx.fillStyle = p.kind === 'dust' ? `rgba(196,170,120,${0.4 * fade * near})` : `rgba(240,242,246,${0.42 * fade * near})`;
   ctx.beginPath();
   ctx.arc(at.x, at.y, radius, 0, Math.PI * 2);

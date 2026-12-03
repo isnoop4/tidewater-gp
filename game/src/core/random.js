@@ -14,5 +14,7 @@ export function createSeededRandom(seed) {
     range: (low, high) => low + (high - low) * next(),
     pick: (list) => list[Math.floor(next() * list.length)],
     chance: (odds) => next() < odds,
+    /** -1 or 1: the left or the right of the road. */
+    side: () => (next() < 0.5 ? -1 : 1),
   };
 }

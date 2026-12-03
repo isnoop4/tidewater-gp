@@ -20,6 +20,8 @@ export function listenForInput(canvas) {
   });
   window.addEventListener('keyup', (event) => held.delete(event.code));
   window.addEventListener('blur', () => held.clear());
+  // A key released while the tab is hidden never sends keyup; drop everything so the car does not drive on by itself.
+  document.addEventListener('visibilitychange', () => held.clear());
   canvas.addEventListener('mousemove', (event) => {
     const box = canvas.getBoundingClientRect();
     mouse.x = ((event.clientX - box.left) / box.width) * canvas.width;

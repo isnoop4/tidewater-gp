@@ -35,10 +35,11 @@ export function paintTitle(ctx, clock, width, height) {
   const rows = [
     ['W / UP', 'throttle'], ['S / DOWN', 'brake (hold to reverse)'], ['A D / LEFT RIGHT', 'steer'],
     ['SPACE', 'handbrake: kick the tail out and drift'], ['R', 'put the car back on the road'],
+    ['P / ESC', 'pause / back to the garage'],
   ];
   rows.forEach(([key, what], i) => {
-    label(ctx, key, 66, 462 + i * 30, 18, '#ffcf1a');
-    label(ctx, what, 250, 462 + i * 30, 18, '#ffffff', 'left', 'normal');
+    label(ctx, key, 66, 452 + i * 29, 18, '#ffcf1a');
+    label(ctx, what, 250, 452 + i * 29, 18, '#ffffff', 'left', 'normal');
   });
   ctx.globalAlpha = 0.6 + 0.4 * Math.sin(clock * 5);
   label(ctx, 'PRESS ENTER', 66, 670, 44, '#ffffff', 'left', 'italic bold');

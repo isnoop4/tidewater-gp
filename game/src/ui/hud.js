@@ -170,7 +170,11 @@ function paintCalls(ctx, race, width) {
     if (natural > 600) size = Math.floor((34 * 600) / natural);
     ctx.font = `italic bold ${size}px ${FONT}`;
     const wide = ctx.measureText(race.banner.text).width + 48;
-    panel(ctx, width / 2 - wide / 2, 24, wide, 54, 8);
+    // A solid backing: the call must stay readable over a gantry or a grandstand behind it.
+    ctx.fillStyle = '#12151d';
+    ctx.beginPath();
+    ctx.roundRect(width / 2 - wide / 2, 24, wide, 54, 8);
+    ctx.fill();
     ctx.fillStyle = TONES[race.banner.tone];
     ctx.fillRect(width / 2 - wide / 2, 24, 8, 54);
     text(ctx, race.banner.text, width / 2 + 4, 51 + size * 0.35, size, TONES[race.banner.tone], 'center', 'italic bold');

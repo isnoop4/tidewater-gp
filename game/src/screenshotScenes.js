@@ -9,7 +9,7 @@ const SCENES = {
   race: { car: 0, track: 0, seed: 1, seconds: 18.2, driftFor: 0.9, pace: 1.03 },
   start: { car: 1, track: 2, seed: 2, seconds: 3.35, pace: 1 },
   garage: { car: 2, track: 1 },
-  finish: { car: 2, track: 1, seed: 7, afterFlag: 0.12, pace: 1.03 }, // seed 7 ends in a photo finish
+  finish: { car: 2, track: 1, seed: 7, afterFlag: 0.1, pace: 1.03 }, // seed 7 ends side by side: a win by a hundredth
 };
 
 function scriptedDriver(race, scene, time, dt) {

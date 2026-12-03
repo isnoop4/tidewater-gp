@@ -85,7 +85,7 @@ export function createEngineSound() {
       if (!audio) build();
       if (audio && audio.state === 'suspended') audio.resume();
     },
-    update(revs, throttle, slide, moving) {
+    update(revs, throttle, slide, moving, offRoad = false) {
       if (!audio) return;
       const now = audio.currentTime;
       const pitch = 55 + revs * 150;
@@ -93,8 +93,9 @@ export function createEngineSound() {
       engine.square.frequency.setTargetAtTime(pitch * 0.5, now, 0.03);
       engine.filter.frequency.setTargetAtTime(380 + revs * 1500 + throttle * 600, now, 0.05);
       engine.level.gain.setTargetAtTime(moving ? 0.1 + throttle * 0.1 : 0, now, 0.05);
-      squeal.level.gain.setTargetAtTime(Math.min(0.2, slide * 0.03), now, 0.05);
-      squeal.band.frequency.setTargetAtTime(1200 + slide * 60, now, 0.05);
+      // On grass or sand the squeal drops to a low rumble instead of a screech.
+      squeal.level.gain.setTargetAtTime(offRoad ? 0.12 : Math.min(0.2, slide * 0.03), now, 0.05);
+      squeal.band.frequency.setTargetAtTime(offRoad ? 220 : 1200 + slide * 60, now, 0.05);
     },
     cue(name) {
       CUES[name]?.();

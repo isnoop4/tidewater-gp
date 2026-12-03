@@ -30,8 +30,10 @@ export function resolveCarContacts(cars) {
         two.vx += nx * shove * (1 - share);
         two.vz += nz * shove * (1 - share);
         if (closing > 1.5) {
-          one.bump = 0.3;
-          two.bump = 0.3;
+          // A harder hit shakes the camera for longer.
+          const shaken = Math.min(0.5, 0.18 + closing * 0.03);
+          one.bump = shaken;
+          two.bump = shaken;
           touches.push({ x: one.x + nx * CONTACT_RADIUS, z: one.z + nz * CONTACT_RADIUS, force: closing, cars: [one, two] });
         }
       }

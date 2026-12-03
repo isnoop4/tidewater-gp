@@ -176,6 +176,8 @@ export function locateOnTrack(track, x, z, hintIndex, reach = 14) {
     }
   }
   const index = ((best % track.count) + track.count) % track.count;
+  // A car thrown a long way in one step (a hard shunt) may be outside the window just searched: look over the whole lap.
+  if (bestDistance > 40 * 40 && reach < track.count / 2) return locateOnTrack(track, x, z, index, Math.ceil(track.count / 2));
   const s = track.samples[index];
   return {
     index,

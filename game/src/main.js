@@ -83,7 +83,7 @@ function stepRaceScreen() {
   for (const cue of race.cues.splice(0)) sound.cue(cue);
   const player = race.player;
   const dash = race.phase === 'grid' ? { revs: player.revs } : gearAndRevs(player);
-  sound.update(dash.revs, player.controls.throttle, Math.abs(player.slip), true);
+  sound.update(dash.revs, player.controls.throttle, Math.abs(player.slip), true, player.surface === 'grass' && Math.abs(player.speed) > 4);
   if (race.phase === 'finished' && race.finishClock > RESULTS_AFTER) {
     if (wasPressed('Enter')) goTo('garage');
     if (wasPressed('KeyR')) goTo('race');

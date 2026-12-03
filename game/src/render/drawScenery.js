@@ -100,13 +100,14 @@ function brakeBoards(track, brakingPoints) {
 
 function advertising(track, random) {
   const banners = [];
-  for (let i = 12; i < track.count - 10; i += 14) {
+  for (let i = 12; i < track.count - 10; i += 11) {
     const s = sampleAt(track, i);
-    if (s.corner || sampleAt(track, i + 4).corner) continue;
-    const side = random.chance(0.5) ? -1 : 1;
+    // On a straight a banner goes on either wall; through a bend it goes on the outside wall, facing the cars.
+    const bend = Math.abs(s.wideCurvature) > 0.0045;
+    const side = bend ? (s.wideCurvature > 0 ? 1 : -1) : random.side();
     const wall = side < 0 ? s.wallLeft : s.wallRight;
     const palette = random.pick([['#15171d', '#ffffff'], ['#ffffff', '#e23b2e'], ['#ffcf1a', '#15151a'], ['#1f6fd0', '#ffffff']]);
-    banners.push(panelAlong(track, i, 4, side * (wall + 0.25), WALL_HEIGHT, WALL_HEIGHT + 1.5, palette[0], { label: random.pick(BANNERS), labelColor: palette[1] }));
+    banners.push(panelAlong(track, i, bend ? 3 : 4, side * (wall + 0.25), WALL_HEIGHT, WALL_HEIGHT + 1.5, palette[0], { label: random.pick(BANNERS), labelColor: palette[1] }));
   }
   return banners;
 }

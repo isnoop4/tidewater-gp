@@ -70,5 +70,7 @@ export function driveRival(car, track, cars, pace, goTime, dt) {
   if (speed > limit + 0.8) brake = clamp((speed - limit) / 4, 0.25, 1);
   else throttle = speed > limit - 0.6 ? 0.35 : 1;
   if (car.surface === 'grass' && Math.abs(turn) > 0.5) throttle = Math.min(throttle, 0.5);
+  // Sideways after a knock: no more than part throttle until the car points down the road again.
+  if (Math.abs(car.slip) > 9) throttle = Math.min(throttle, 0.6);
   return { throttle, brake, steer, handbrake: false };
 }

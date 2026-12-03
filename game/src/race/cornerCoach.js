@@ -34,7 +34,10 @@ export function watchCorner(coach, car, track, sliding, dt) {
   coach.corner = 0;
   coach.bestDrift = Math.max(coach.bestDrift, coach.drifted);
   if (coach.hitWall) return { call: `TURN ${number}: SCRAPED THE WALL`, tone: 'bad', boost: 0 };
-  if (coach.wentWide) return { call: `TURN ${number}: TOO HOT, RAN WIDE`, tone: 'bad', boost: 0 };
+  if (coach.wentWide) {
+    const tooFast = coach.entrySpeed > coach.apexLimit * 1.5;
+    return { call: tooFast ? `TURN ${number}: BRAKED TOO LATE` : `TURN ${number}: RAN WIDE`, tone: 'bad', boost: 0 };
+  }
   if (coach.drifted > 18) {
     coach.cleanCorners++;
     return { call: `TURN ${number}: ${Math.round(coach.drifted)} m DRIFT  +BOOST`, tone: 'good', boost: 1.3 };

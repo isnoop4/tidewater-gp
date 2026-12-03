@@ -94,7 +94,8 @@ function lightsOut(race) {
 function playerControls(race, controls, sinceGo, dt) {
   const player = race.player;
   if (race.phase === 'finished' || race.selfDriving || !controls) {
-    return driveRival(player, race.track, race.cars, race.phase === 'finished' ? 0.7 : 1, sinceGo + 1, dt);
+    // After the flag the car eases off for a cool-down lap instead of standing on the brakes on the line.
+    return driveRival(player, race.track, race.cars, race.phase === 'finished' ? 0.92 : 1, sinceGo + 1, dt);
   }
   return controls;
 }

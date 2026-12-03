@@ -1,6 +1,6 @@
 // The results board after the flag: the finishing order with gaps and best laps, and the player's own race in numbers.
 
-import { formatLapTime, formatGap, placeLabel } from '../race/lapTiming.js';
+import { formatLapTime, formatGap, placeLabel, fastestLapHolder } from '../race/lapTiming.js';
 import { classify } from '../race/raceSession.js';
 
 const FONT = '"Liberation Sans", Arial, sans-serif';
@@ -36,6 +36,7 @@ export function paintResults(ctx, race, clock, width, height) {
   label(ctx, 'BEST LAP', x + wide - 28, y + 138, 13, '#9aa3b5', 'right');
 
   const winner = rows[0].time;
+  const fastest = fastestLapHolder(race.cars);
   rows.forEach((row, index) => {
     const ry = y + 150 + index * 44;
     if (row.car.isPlayer) {
@@ -48,7 +49,8 @@ export function paintResults(ctx, race, clock, width, height) {
     label(ctx, row.car.name, x + 84, ry + 21, 19, row.car.isPlayer ? '#ffcf1a' : '#ffffff');
     label(ctx, row.car.spec.name, x + 84, ry + 36, 11.5, '#9aa3b5', 'left', 'normal');
     label(ctx, index === 0 ? formatLapTime(row.time) : formatGap(row.time - winner), x + wide - 150, ry + 28, 20, '#ffffff', 'right', 'normal');
-    label(ctx, formatLapTime(row.bestLap), x + wide - 28, ry + 28, 20, '#39d98a', 'right', 'normal');
+    // The fastest lap of the race is shown in purple, as on a timing screen.
+    label(ctx, formatLapTime(row.bestLap), x + wide - 28, ry + 28, 20, row.car === fastest ? '#c58bff' : '#39d98a', 'right', row.car === fastest ? 'bold' : 'normal');
   });
 
   const sy = y + 150 + rows.length * 44 + 30;

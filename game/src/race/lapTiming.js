@@ -96,3 +96,12 @@ export function formatGap(seconds) {
 export function placeLabel(place) {
   return ['1ST', '2ND', '3RD', '4TH', '5TH', '6TH', '7TH', '8TH'][place - 1] ?? `${place}TH`;
 }
+
+/** The car that set the fastest lap of the race so far, or null before anyone has finished a lap. */
+export function fastestLapHolder(cars) {
+  let holder = null;
+  for (const car of cars) {
+    if (car.bestLap > 0 && (!holder || car.bestLap < holder.bestLap)) holder = car;
+  }
+  return holder;
+}

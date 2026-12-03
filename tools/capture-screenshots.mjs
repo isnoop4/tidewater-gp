@@ -16,12 +16,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GAME = join(ROOT, 'game');
-const SHOTS = [
-  ['race', '1-race-drift-through-the-hook.jpg'],
-  ['start', '2-start-grid-under-the-lights.jpg'],
-  ['garage', '3-garage-four-cars-three-circuits.jpg'],
-  ['finish', '4-finish-chequered-flag.jpg'],
-];
+// shots.json is the one list of screenshots: each file name and the ?shot= scene it is taken from.
+const SHOTS = JSON.parse(await readFile(join(ROOT, 'shots.json'), 'utf8'))
+  .map((shot) => [new URLSearchParams(shot.query).get('shot'), shot.name]);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const WIDTH = 1280;
 const HEIGHT = 800;
@@ -46,6 +43,11 @@ async function findChrome() {
 function serveGame() {
   const server = createServer(async (request, response) => {
     const path = normalize(decodeURIComponent(new URL(request.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
+    if (path === 'favicon.ico') { // the game ships no icon; answer quietly so the page log stays clean
+      response.writeHead(204);
+      response.end();
+      return;
+    }
     try {
       const body = await readFile(join(GAME, path || 'index.html'));
       response.writeHead(200, { 'content-type': TYPES[extname(path || '.html')] ?? 'application/octet-stream' });

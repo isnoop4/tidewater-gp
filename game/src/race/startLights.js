@@ -5,10 +5,11 @@ const FIRST_LIGHT_AT = 1.0;
 const LIGHT_EVERY = 0.62;
 export const LIGHT_COUNT = 5;
 export const PERFECT_REVS = { low: 0.6, high: 0.86 };
+const HOLD_SECONDS = { shortest: 0.7, longest: 1.5 }; // how long all five stay on before they go out
 
 export function createStartLights(random) {
   const lastLightAt = FIRST_LIGHT_AT + (LIGHT_COUNT - 1) * LIGHT_EVERY;
-  return { clock: 0, lit: 0, goAt: lastLightAt + random.range(0.7, 1.5), gone: false, sinceGo: 0, launchCall: '' };
+  return { clock: 0, lit: 0, goAt: lastLightAt + random.range(HOLD_SECONDS.shortest, HOLD_SECONDS.longest), gone: false, sinceGo: 0, launchCall: '' };
 }
 
 /** How the launch went, from the revs held at lights-out. */
